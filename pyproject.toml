@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arabic-normalizer"
+version = "1.0.0"
+description = "Normalise Arabic text: unify alef/ya/hamza forms, strip tashkeel and tatweel, convert Arabic-Indic digits."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Ahmed Hanafy Attya" }]
+keywords = ["arabic", "normalization", "normalisation", "nlp", "text-processing", "cli"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: Arabic",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+arabic-normalize = "arabic_normalizer.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/zxlgjj9ip4z/arabic-normalizer"
+Issues = "https://github.com/zxlgjj9ip4z/arabic-normalizer/issues"
+
+[tool.setuptools]
+packages = ["arabic_normalizer"]
+
+[tool.setuptools.package-data]
+arabic_normalizer = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
